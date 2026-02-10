@@ -22,8 +22,8 @@ source("setup.R")
 # Step 2: Export to Shinylive
 source("export_shinylive.R")
 
-# Step 3: Run the app
-httpuv::runStaticServer("site/")
+# Step 3: Run the app locally
+httpuv::runStaticServer("docs/")
 ```
 
 ### Option 2: Manual Setup
@@ -48,28 +48,54 @@ From the `shiny_live` directory, run:
 source("export_shinylive.R")
 ```
 
-This will create a `site/` directory with your Shinylive app.
+This will create a `docs/` directory with your Shinylive app.
 
 #### Step 3: Run the App Locally
 
 ```r
-httpuv::runStaticServer("site/")
+httpuv::runStaticServer("docs/")
 ```
 
 Then open your browser to the URL shown (typically http://127.0.0.1:8080).
 
 ## Deployment
 
-The `site/` directory can be deployed to any static web hosting service:
+### GitHub Pages (Recommended)
 
-- GitHub Pages
-- Netlify
+The `docs/` directory is configured for easy GitHub Pages deployment:
+
+1. **Initialize Git** (if not already):
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit with Shinylive dashboard"
+   ```
+
+2. **Create GitHub repo and push**:
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/shiny_live.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+3. **Configure GitHub Pages**:
+   - Go to your repo on GitHub
+   - Click **Settings** > **Pages**
+   - Under **Source**, select **Deploy from a branch**
+   - Under **Branch**, select **main** and folder **/docs**
+   - Click **Save**
+
+4. **Wait 2-3 minutes**, then visit:
+   `https://YOUR_USERNAME.github.io/shiny_live/`
+
+### Other Hosting Options
+
+The `docs/` directory can also be deployed to:
+- Netlify (drag and drop the `docs/` folder)
 - Vercel
-- AWS S3
+- AWS S3 + CloudFront
 - Azure Static Web Apps
-- Any web server
-
-Simply upload the contents of the `site/` directory to your hosting service.
+- Any static web server
 
 ## How It Works
 
@@ -78,5 +104,6 @@ Shinylive uses WebAssembly (via webR) to run R and Shiny entirely in the browser
 ## Files
 
 - `app.R` - The Shiny application code
+- `setup.R` - Package installation helper
 - `export_shinylive.R` - Script to export the app to Shinylive format
-- `site/` - The exported Shinylive app (created after running export)
+- `docs/` - The exported Shinylive app (created after running export, ready for GitHub Pages)
